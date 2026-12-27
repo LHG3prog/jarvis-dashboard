@@ -137,9 +137,9 @@ $("reminders").addEventListener("click", () => {
 });
 
 $("voice").addEventListener("click", () => {
-  window.location.href = "https://chatgpt.com/";
+  launchShortcut("JARVIS – Vocal");
 });
-
+  
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./service-worker.js').catch(()=>{});}
 </script>
 </body></html>
