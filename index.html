@@ -85,13 +85,63 @@ let key=Object.keys(prompts).find(k=>t.toLowerCase().includes(k));
 let prompt=key?prompts[key]:"Agis comme mon assistant personnel JARVIS. Voici ma demande : "+t;
 $('result').textContent="COMMANDE PRÉPARÉE :\n"+prompt+"\n\nAppuie sur « OUVRIR CHATGPT », puis colle cette commande dans la conversation JARVIS.";
 $('command').dataset.prompt=prompt;}
-document.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',()=>sendCommand(b.dataset.module)));
-$('send').addEventListener('click',()=>sendCommand());
-$('command').addEventListener('keydown',e=>{if(e.key==='Enter')sendCommand();});
-$('chat').addEventListener('click',()=>{const p=$('command').dataset.prompt||"Bonjour JARVIS. Prépare mon tableau de bord personnel.";navigator.clipboard?.writeText(p).catch(()=>{});window.open('https://chatgpt.com/','_blank');$('result').textContent="La commande a été copiée si le navigateur l'autorise. Ouvre la conversation JARVIS et colle-la."});
-$('calendar').addEventListener('click',()=>{window.location.href='calshow:';});
-$('reminders').addEventListener('click',()=>{window.location.href='x-apple-reminderkit://';});
-$('voice').addEventListener('click',()=>{window.open('https://chatgpt.com/','_blank');$('result').textContent="Ouvre ChatGPT puis active le mode vocal dans ta conversation JARVIS."});
+const shortcuts = {
+  agenda: "JARVIS – Agenda",
+  etudes: "JARVIS – Études",
+  business: "JARVIS – Projets",
+  quotidien: "JARVIS – Quotidien",
+  rappels: "JARVIS – Rappels"
+};
+
+function launchShortcut(name) {
+  $("result").textContent = "INITIALISATION : " + name;
+  window.location.href =
+    "shortcuts://run-shortcut?name=" + encodeURIComponent(name);
+}
+
+document.querySelectorAll("[data-module]").forEach(button => {
+  button.addEventListener("click", () => {
+    const module = button.dataset.module;
+
+    if (shortcuts[module]) {
+      launchShortcut(shortcuts[module]);
+    } else {
+      sendCommand(module);
+    }
+  });
+});
+
+$("send").addEventListener("click", () => sendCommand());
+
+$("command").addEventListener("keydown", event => {
+  if (event.key === "Enter") sendCommand();
+});
+
+$("chat").addEventListener("click", () => {
+  const prompt = $("command").dataset.prompt ||
+    "Bonjour JARVIS. Prépare mon tableau de bord personnel.";
+
+  navigator.clipboard?.writeText(prompt).catch(() => {});
+  window.open("https://chatgpt.com/", "_blank");
+
+  $("result").textContent =
+    "Ouvre ChatGPT et colle ta commande JARVIS.";
+});
+
+$("calendar").addEventListener("click", () => {
+  launchShortcut(shortcuts.agenda);
+});
+
+$("reminders").addEventListener("click", () => {
+  launchShortcut(shortcuts.rappels);
+});
+
+$("voice").addEventListener("click", () => {
+  window.open("https://chatgpt.com/", "_blank");
+  $("result").textContent =
+    "Ouvre ChatGPT puis active le mode vocal.";
+});
+
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./service-worker.js').catch(()=>{});}
 </script>
 </body></html>
