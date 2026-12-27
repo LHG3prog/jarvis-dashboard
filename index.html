@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="manifest" href="manifest.json">
+<title>J.A.R.V.I.S — Personal System</title>
+<style>
+:root{--bg:#050b14;--panel:#0b1727;--panel2:#0e2035;--line:#1b3d5d;--cyan:#5bcaff;--cyan2:#a4e7ff;--muted:#89a6bf;--white:#edf8ff;--green:#57dfb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102b47 0%,var(--bg) 58%);color:var(--white);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:980px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand{font-weight:800;letter-spacing:.18em;color:var(--cyan2);font-size:15px}.status{font-size:10px;letter-spacing:.12em;color:var(--green);border:1px solid #23664f;border-radius:20px;padding:7px 10px}
+.hero{text-align:center;padding:24px 0 20px}
+.orb{width:142px;height:142px;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#173b5b 0%,#0b1c2d 52%,#07111d 70%);border:1px solid #3a9ed2;box-shadow:0 0 24px #1688c855,inset 0 0 25px #1688c855}
+.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;inset:9px;border:1px solid #5bcaff77;transform:rotateX(65deg)}
+.orb:after{inset:19px;border-color:#a4e7ff55;transform:rotateY(65deg)}
+.orb span{font-size:32px;color:var(--cyan2);text-shadow:0 0 18px var(--cyan);font-weight:300}
+h1{font-size:25px;letter-spacing:.22em;margin:0;color:var(--cyan2)}.sub{font-size:10px;letter-spacing:.22em;color:var(--muted);margin-top:7px}
+.statusline{font-size:12px;color:var(--green);margin-top:14px}
+.sectiontitle{font-size:11px;letter-spacing:.18em;color:var(--muted);margin:22px 0 11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.module{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#10243a,#091522);padding:16px;text-align:left;color:var(--white);min-height:105px;cursor:pointer}
+.module:active,.action:active{transform:scale(.985)}.ico{font-size:21px;color:var(--cyan);display:block;margin-bottom:10px}.module b{font-size:12px;letter-spacing:.12em}.module small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.4}
+.panel{border:1px solid var(--line);border-radius:14px;background:#091624;padding:15px;margin-top:12px}
+.row{display:flex;gap:8px}.row input{min-width:0;flex:1}
+input,textarea{width:100%;background:#06101c;border:1px solid #254968;border-radius:10px;color:var(--white);padding:13px;font:inherit;font-size:14px;outline:none}
+button,.action{border:1px solid #2c719b;background:linear-gradient(145deg,#123b5a,#0b2238);color:var(--cyan2);border-radius:10px;padding:12px 14px;font-weight:650;font-size:12px;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.muted{color:var(--muted);font-size:11px;line-height:1.5}.result{white-space:pre-wrap;color:#d9efff;font-size:13px;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#64839f;font-size:10px;letter-spacing:.12em;margin-top:25px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:32px 0 24px}.orb{width:165px;height:165px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">J.A.R.V.I.S <span style="font-weight:400;color:#7597b5">/ PERSONAL SYSTEM</span></div><div class="status">● SYSTEM ONLINE</div></header>
+<section class="hero">
+<div class="orb"><span>J</span></div>
+<h1>JARVIS</h1><div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+<div class="statusline" id="clock">INITIALISATION...</div>
+</section>
+<div class="sectiontitle">01 / MODULES PRINCIPAUX</div>
+<section class="grid">
+<button class="module" data-module="agenda"><span class="ico">◷</span><b>AGENDA</b><small>Planning et événements</small></button>
+<button class="module" data-module="etudes"><span class="ico">⌁</span><b>ÉTUDES</b><small>Révisions et organisation scolaire</small></button>
+<button class="module" data-module="business"><span class="ico">◇</span><b>BUSINESS</b><small>Projets et objectifs</small></button>
+<button class="module" data-module="quotidien"><span class="ico">☷</span><b>QUOTIDIEN</b><small>Tâches et rappels</small></button>
+<button class="module" data-module="maison"><span class="ico">⌂</span><b>MAISON</b><small>Domotique — à connecter</small></button>
+<button class="module" data-module="recherche"><span class="ico">⌕</span><b>RECHERCHE</b><small>Questions et informations</small></button>
+</section>
+<div class="sectiontitle">02 / CENTRE DE COMMANDE</div>
+<section class="panel">
+<div style="font-size:12px;letter-spacing:.12em;color:var(--cyan2);margin-bottom:10px">QUE PUIS-JE FAIRE POUR VOUS ?</div>
+<div class="row"><input id="command" placeholder="Écris une commande à JARVIS..." autocomplete="off"><button id="send">ENVOYER</button></div>
+<div class="actions"><button id="voice">🎙 VOIX</button><button id="chat">OUVRIR CHATGPT</button><button id="calendar">CALENDRIER</button><button id="reminders">RAPPELS</button></div>
+<div class="result" id="result">En attente de commande. Les commandes sont préparées ici ; les actions externes nécessitent les applications et autorisations correspondantes.</div>
+</section>
+<div class="sectiontitle">03 / ÉTAT DU SYSTÈME</div>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;gap:10px"><span class="muted">Interface</span><b style="color:var(--green);font-size:11px">OPÉRATIONNELLE</b></div>
+<div style="display:flex;justify-content:space-between;gap:10px;margin-top:10px"><span class="muted">Connexion IA</span><b style="color:#ffd27b;font-size:11px">VIA CHATGPT</b></div>
+<div style="display:flex;justify-content:space-between;gap:10px;margin-top:10px"><span class="muted">Maison connectée</span><b style="color:#ffd27b;font-size:11px">NON CONFIGURÉE</b></div>
+</section>
+<footer>JARVIS PERSONAL SYSTEM · VERSION 1.0 · LOCAL DASHBOARD</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'2-digit',month:'long'})+' · '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
+tick();setInterval(tick,30000);
+const prompts={
+agenda:"Aide-moi à organiser mon agenda. Commence par me demander les informations manquantes.",
+etudes:"Active mon espace études. Aide-moi à organiser mes révisions et mes priorités.",
+business:"Active mon espace business. Fais le point sur mes projets, tâches et prochaines étapes.",
+quotidien:"Aide-moi à organiser mes tâches quotidiennes et mes rappels.",
+maison:"Mon module maison n'est pas encore connecté. Explique-moi comment préparer une installation domotique compatible.",
+recherche:"Aide-moi à effectuer une recherche fiable. Demande-moi le sujet si nécessaire."
+};
+function sendCommand(text){const t=(text||$('command').value).trim();if(!t){$('result').textContent="Veuillez saisir une commande.";return;}
+let key=Object.keys(prompts).find(k=>t.toLowerCase().includes(k));
+let prompt=key?prompts[key]:"Agis comme mon assistant personnel JARVIS. Voici ma demande : "+t;
+$('result').textContent="COMMANDE PRÉPARÉE :\n"+prompt+"\n\nAppuie sur « OUVRIR CHATGPT », puis colle cette commande dans la conversation JARVIS.";
+$('command').dataset.prompt=prompt;}
+document.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',()=>sendCommand(b.dataset.module)));
+$('send').addEventListener('click',()=>sendCommand());
+$('command').addEventListener('keydown',e=>{if(e.key==='Enter')sendCommand();});
+$('chat').addEventListener('click',()=>{const p=$('command').dataset.prompt||"Bonjour JARVIS. Prépare mon tableau de bord personnel.";navigator.clipboard?.writeText(p).catch(()=>{});window.open('https://chatgpt.com/','_blank');$('result').textContent="La commande a été copiée si le navigateur l'autorise. Ouvre la conversation JARVIS et colle-la."});
+$('calendar').addEventListener('click',()=>{window.location.href='calshow:';});
+$('reminders').addEventListener('click',()=>{window.location.href='x-apple-reminderkit://';});
+$('voice').addEventListener('click',()=>{window.open('https://chatgpt.com/','_blank');$('result').textContent="Ouvre ChatGPT puis active le mode vocal dans ta conversation JARVIS."});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./service-worker.js').catch(()=>{});}
+</script>
+</body></html>
