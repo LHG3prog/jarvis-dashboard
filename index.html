@@ -137,9 +137,7 @@ $("reminders").addEventListener("click", () => {
 });
 
 $("voice").addEventListener("click", () => {
-  window.open("https://chatgpt.com/", "_blank");
-  $("result").textContent =
-    "Ouvre ChatGPT puis active le mode vocal.";
+  window.location.href = "https://chatgpt.com/";
 });
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./service-worker.js').catch(()=>{});}
